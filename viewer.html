@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>خرائط ذهنية — الفصل الثاني: الاتزان الكيميائي (السادس العلمي)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap');
+
+  @page {
+    size: 338.67mm 190.5mm; /* True 16:9 Widescreen Landscape */
+    margin: 0;
+  }
+
+  :root {
+    --canvas: #F1F5F9;
+    --grid-dot: #CBD5E1;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --nav-bg: rgba(15, 23, 42, 0.96);
+
+    --red: #BE123C;     --red-bg: #FFF1F2;     --red-bd: #FECDD3;
+    --blue: #1D4ED8;    --blue-bg: #EFF6FF;    --blue-bd: #BFDBFE;
+    --green: #047857;   --green-bg: #ECFDF5;   --green-bd: #A7F3D0;
+    --purple: #6D28D9;  --purple-bg: #F5F3FF;  --purple-bd: #DDD6FE;
+    --amber: #B45309;   --amber-bg: #FFFBEB;   --amber-bd: #FDE68A;
+    --teal: #0F766E;    --teal-bg: #F0FDFA;    --teal-bd: #99F6E4;
+  }
+
+  body.dark {
+    --canvas: #090D16; --grid-dot: #1E293B; --surface: #111827; --surface-2: #1A2234;
+    --ink: #F1F5F9; --muted: #94A3B8; --border: #2D3748;
+    --red-bg: rgba(190,18,60,0.14);     --red-bd: rgba(251,113,133,0.4);
+    --blue-bg: rgba(29,78,216,0.15);    --blue-bd: rgba(96,165,250,0.4);
+    --green-bg: rgba(4,120,87,0.15);    --green-bd: rgba(52,211,153,0.4);
+    --purple-bg: rgba(109,40,217,0.16); --purple-bd: rgba(167,139,250,0.4);
+    --amber-bg: rgba(180,83,9,0.15);    --amber-bd: rgba(251,191,36,0.4);
+    --teal-bg: rgba(15,118,110,0.15);   --teal-bd: rgba(45,212,191,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', -apple-system, sans-serif;
+    background-color: var(--canvas);
+    background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .i-sm { width: 13px; height: 13px; vertical-align: -2px; margin-left: 4px; flex-shrink: 0; display: inline-block; }
+  .en { font-family: 'Inter', 'Cairo', sans-serif; direction: ltr; unicode-bidi: embed; font-weight: 700; }
+  sup { font-size: 0.72em; line-height: 0; }
+  sub { font-size: 0.72em; line-height: 0; }
+
+  .eq {
+    font-family: 'Inter', 'Cairo', sans-serif;
+    direction: ltr; unicode-bidi: embed;
+    display: inline-block;
+    background: #0F172A; color: #F8FAFC;
+    padding: 2px 8px; border-radius: 6px;
+    font-weight: 700; font-size: 11.5px;
+    letter-spacing: 0.15px;
+  }
+  .eq.soft { background: #E2E8F0; color: #0F172A; }
+  body.dark .eq.soft { background: #334155; color: #F8FAFC; }
+  .eq.gold { background: #FEF08A; color: #0F172A; border-bottom: 2px solid #CA8A04; }
+
+  /* Real Textbook Vertical Fractions & Clean Math Cards */
+  .math-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 5px 12px;
+    border-radius: 9px;
+    font-family: 'Inter', 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.25;
+    margin: 2px 0;
+    width: fit-content;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .math-box.gold {
+    background: #FEF9C3;
+    color: #0F172A;
+    border: 1.5px solid #EAB308;
+  }
+  .math-box.light {
+    background: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+  .frac .num {
+    padding: 0 5px 2px 5px;
+    border-bottom: 1.5px solid currentColor;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .frac .den {
+    padding: 2px 5px 0 5px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .ar-in {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-weight: 800;
+    font-size: 11px;
+  }
+
+  /* Symbol Key Chips right below formulas */
+  .sym-row {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px;
+  }
+  .sym {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 1.5px 6px;
+    font-size: 9.8px; font-weight: 700; color: var(--ink);
+  }
+  body.dark .sym { background: rgba(15,23,42,0.7); color: #E2E8F0; }
+  .sym code {
+    font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed;
+    font-weight: 800; color: var(--blue); font-size: 10.2px;
+  }
+  body.dark .sym code { color: #38BDF8; }
+
+  /* Spacious Model Solved Examples Grid (Boards 7 & 8) */
+  .ex-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1;
+  }
+  .ex-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-top: 5px solid #0F172A;
+    border-radius: 15px;
+    padding: 12px 13px;
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+  }
+  .ex-card.c-teal   { border-top-color: var(--teal); }
+  .ex-card.c-blue   { border-top-color: var(--blue); }
+  .ex-card.c-purple { border-top-color: var(--purple); }
+  .ex-card.c-amber  { border-top-color: var(--amber); }
+  .ex-card.c-red    { border-top-color: var(--red); }
+  .ex-card.c-green  { border-top-color: var(--green); }
+  .ex-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+    font-size: 13px; font-weight: 900;
+  }
+  .ex-q {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-right: 3.5px solid #0F172A; border-radius: 9px;
+    padding: 7px 9px; font-size: 11px; line-height: 1.5; font-weight: 700;
+  }
+  .ex-steps {
+    display: flex; flex-direction: column; gap: 6px; flex: 1;
+    font-size: 11px; line-height: 1.48;
+  }
+  .step-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 6px 9px;
+  }
+  .step-num {
+    display: inline-block; background: #0F172A; color: #FFF;
+    font-size: 9.5px; font-weight: 800; padding: 1px 6px;
+    border-radius: 5px; margin-left: 5px;
+  }
+  .ex-ans {
+    margin-top: auto;
+    background: #FEF9C3; color: #0F172A;
+    border: 1.5px solid #EAB308; border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-weight: 900;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ===== FLOATING TOPBAR ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg); backdrop-filter: blur(14px);
+    padding: 8px 18px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; color: #FFF;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tb-brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 13.5px; }
+  .tb-mark {
+    width: 24px; height: 24px; border-radius: 7px; background: #0EA5E9;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 12px; color: #0F172A;
+  }
+  .tb-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tb-tab {
+    background: rgba(255,255,255,0.07); color: #CBD5E1;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 10px; border-radius: 999px;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tb-tab:hover { background: rgba(255,255,255,0.16); color: #FFF; }
+  .tb-tab.active { background: #38BDF8; color: #0F172A; border-color: #38BDF8; font-weight: 900; }
+  .tb-actions { display: flex; gap: 6px; }
+  .tb-btn {
+    background: rgba(255,255,255,0.1); color: #FFF; border: 1px solid rgba(255,255,255,0.16);
+    padding: 4.5px 10px; border-radius: 8px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  /* ===== STAGE & BOARD ===== */
+  .stage { width: 100%; max-width: 1540px; margin: 0 auto; padding: 14px 18px 24px 18px; }
+  .board {
+    display: none; width: 100%; min-height: calc(100vh - 88px);
+    background: var(--surface);
+    background-image: radial-gradient(var(--grid-dot) 0.9px, transparent 0.9px);
+    background-size: 18px 18px;
+    border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 14px 18px 11px 18px;
+    box-shadow: 0 20px 48px rgba(15,23,42,0.07);
+    flex-direction: column; overflow: hidden;
+  }
+  .board.active { display: flex; }
+  body.show-all .board { display: flex; min-height: 750px; margin-bottom: 22px; }
+
+  /* Header */
+  .bh {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border);
+  }
+  .bh-r { display: flex; align-items: center; gap: 10px; }
+  .bh-badge {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF; font-weight: 900; font-size: 15px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.14);
+  }
+  .bh-title { font-size: 18px; font-weight: 900; line-height: 1.2; letter-spacing: -0.2px; }
+  .bh-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .bh-pill {
+    padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+
+  /* ===== MIND MAP LAYOUT ===== */
+  .mm-horiz { display: grid; grid-template-columns: 196px 36px 1fr; align-items: stretch; flex: 1; }
+  .mm-root-col { display: flex; align-items: center; justify-content: center; }
+  .mm-hub {
+    width: 100%; border-radius: 18px; padding: 16px 12px;
+    text-align: center; color: #FFF;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.18);
+    border: 2px solid rgba(255,255,255,0.22);
+    position: relative;
+  }
+  .hub-ico-ring {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+  }
+  .mm-hub h2 { font-size: 16px; font-weight: 900; line-height: 1.25; }
+  .mm-hub .sub-en { font-size: 10.5px; opacity: 0.88; margin-top: 3px; display: block; }
+  .mm-hub .hub-stat {
+    margin-top: 10px; background: rgba(0,0,0,0.24); border-radius: 9px;
+    padding: 6px 8px; font-size: 10.3px; font-weight: 700; line-height: 1.48;
+  }
+
+  .mm-svg-col { display: flex; align-items: center; justify-content: center; }
+  .mm-svg-col svg { width: 100%; height: 100%; overflow: visible; }
+  .mm-branches-col { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+
+  .mm-row { display: grid; grid-template-columns: 152px 18px 1fr; align-items: center; flex: 1; }
+  .mm-branch-node {
+    border-radius: 13px; padding: 9px 10px; font-weight: 900; font-size: 12.5px;
+    text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.05); border: 1.5px solid transparent;
+  }
+  .mm-branch-node small { display: block; font-size: 9.8px; font-weight: 700; opacity: 0.82; margin-top: 2px; }
+  .mm-connector { height: 2.5px; width: 100%; position: relative; }
+  .mm-connector::after {
+    content: ""; position: absolute; left: 0; top: -3.5px;
+    width: 9px; height: 9px; border-radius: 50%; background: inherit;
+  }
+
+  .mm-leaves {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 7px; padding: 7px 9px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .mm-leaves.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .mm-leaves.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .leaf {
+    background: var(--surface); border: 1px solid var(--border);
+    border-right: 3.5px solid #64748B; border-radius: 10px;
+    padding: 6px 9px; font-size: 11px; line-height: 1.46;
+    display: flex; flex-direction: column; gap: 4px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .leaf.l-red    { background: var(--red-bg);    border-color: var(--red-bd);    border-right-color: var(--red); }
+  .leaf.l-blue   { background: var(--blue-bg);   border-color: var(--blue-bd);   border-right-color: var(--blue); }
+  .leaf.l-green  { background: var(--green-bg);  border-color: var(--green-bd);  border-right-color: var(--green); }
+  .leaf.l-purple { background: var(--purple-bg); border-color: var(--purple-bd); border-right-color: var(--purple); }
+  .leaf.l-amber  { background: var(--amber-bg);  border-color: var(--amber-bd);  border-right-color: var(--amber); }
+  .leaf.l-teal   { background: var(--teal-bg);   border-color: var(--teal-bd);   border-right-color: var(--teal); }
+
+  .tip {
+    font-size: 10.2px; line-height: 1.4; color: var(--muted);
+    background: rgba(255,255,255,0.82); border-radius: 6px;
+    padding: 3.5px 7px; border-right: 2.5px solid #0EA5E9; font-weight: 600;
+  }
+  body.dark .tip { background: rgba(15,23,42,0.65); color: #CBD5E1; }
+  .tip b { color: #0369A1; font-weight: 800; }
+  body.dark .tip b { color: #38BDF8; }
+
+  /* Solved Example Strip (Bottom of every board) */
+  .ex-bar {
+    margin-top: 8px;
+    background: #0F172A; color: #F8FAFC;
+    border-radius: 12px; padding: 7px 12px;
+    display: flex; align-items: center; gap: 10px;
+    border-right: 4px solid #F59E0B;
+    font-size: 11px; line-height: 1.45;
+  }
+  .ex-label {
+    background: #F59E0B; color: #0F172A;
+    font-weight: 900; font-size: 10.5px;
+    padding: 3px 9px; border-radius: 7px; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .ex-body { flex: 1; font-weight: 600; }
+  .ex-body .hl { color: #FDE047; font-weight: 800; }
+
+  .cmp { width: 100%; border-collapse: collapse; font-size: 10.3px; margin-top: 2px; }
+  .cmp th { background: #0F172A; color: #FFF; padding: 3px 5px; font-weight: 800; }
+  .cmp td { padding: 3px 5px; border: 1px solid var(--border); background: var(--surface); text-align: center; font-weight: 700; }
+
+  .bf {
+    margin-top: 7px; padding-top: 5px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10px; font-weight: 700; color: var(--muted);
+  }
+  .nav-arrows { display: flex; gap: 6px; }
+  .nav-btn {
+    background: #0F172A; color: #FFF; border: none;
+    padding: 4px 11px; border-radius: 7px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+
+  @media print {
+    body { background: #FFF !important; }
+    .topbar, .nav-arrows { display: none !important; }
+    .stage { max-width: none; padding: 0; margin: 0; }
+    .board {
+      display: flex !important;
+      width: 338.67mm; height: 190.5mm; min-height: 190.5mm;
+      border-radius: 0; border: none; box-shadow: none;
+      margin: 0 !important; padding: 6mm 8mm 5mm 8mm;
+      page-break-after: always; break-after: page;
+    }
+    .board:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-brand"><span class="tb-mark">Ch2</span><span>خرائط الفصل الثاني الذهنية — الاتزان الكيميائي (السادس العلمي)</span></div>
+  <nav class="tb-tabs" id="tabBar">
+    <button class="tb-tab active" data-idx="0">1. ثابت الاتزان</button>
+    <button class="tb-tab" data-idx="1">2. مسائل الفرضية</button>
+    <button class="tb-tab" data-idx="2">3. علاقة Kc و Kp</button>
+    <button class="tb-tab" data-idx="3">4. قلب المعادلة + Q</button>
+    <button class="tb-tab" data-idx="4">5. طاقة كبس ΔG</button>
+    <button class="tb-tab" data-idx="5">6. قاعدة لوشاتليه</button>
+    <button class="tb-tab" data-idx="6">7. أمثلة محلولة (1–3)</button>
+    <button class="tb-tab" data-idx="7">8. أمثلة محلولة (4–6)</button>
+  </nav>
+  <div class="tb-actions">
+    <button class="tb-btn" id="btnAll">عرض الكل</button>
+    <button class="tb-btn" id="btnDark">الوضع الليلي</button>
+  </div>
+</header>
+
+<main class="stage">
+
+<!-- ==================== BOARD 1: Keq, Kc, Kp & UNITS ==================== -->
+<section class="board active">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#0F766E,#0D9488);">01</div>
+      <div>
+        <div class="bh-title">ثابت الاتزان الكيميائي (<span class="en">K<sub>eq</sub> • K<sub>c</sub> • K<sub>p</sub></span>) وتحويل الوحدات</div>
+        <div class="bh-sub">القوانين الأساسية، شروط الوحدات، والمواد التي تُحذف من القانون مع مثال محلول</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-bd);">الأساس الأول للفصل</span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#0F3D3E,#0F766E);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.4a2 2 0 0 1-.4 1.2L4.2 17a2.5 2.5 0 0 0 2 4h11.6a2.5 2.5 0 0 0 2-4l-5.4-7.4a2 2 0 0 1-.4-1.2V3"/><path d="M6.5 15h11"/></svg></div>
+        <h2>ثابت الاتزان</h2>
+        <span class="sub-en en">K<sub>eq</sub> = k<sub>f</sub> / k<sub>b</sub></span>
+        <div class="hub-stat">القاعدة الذهبية:<br/>النواتج ÷ المتفاعلات<br/>الصلب (s) والسائل (l) = 1</div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 72, 0 72"   fill="none" stroke="#0F766E" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 202, 0 202" fill="none" stroke="#1D4ED8" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 332, 0 332" fill="none" stroke="#BE123C" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--teal-bg);color:var(--teal);border-color:var(--teal-bd);">
+          1. القوانين الأساسية
+          <small class="en">K<sub>eq</sub> • K<sub>c</sub> • K<sub>p</sub></small>
+        </div>
+        <div class="mm-connector" style="background:var(--teal);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-teal">
+            <div><strong>من سرعة التفاعل:</strong></div><div class="math-box"><span>K<sub>eq</sub> =</span><span class="frac"><span class="num">k<sub>f</sub></span><span class="den">k<sub>b</sub></span></span></div><div class="sym-row"><span class="sym"><code>K<sub>eq</sub></code> ثابت الاتزان</span><span class="sym"><code>k<sub>f</sub></code> سرعة الأمامي</span><span class="sym"><code>k<sub>b</sub></code> سرعة الخلفي</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>متى نستخدمه؟</b> عند وجود ثابت سرعة الأمامي (<span class="en">k<sub>f</sub></span>) أو الخلفي (<span class="en">k<sub>b</sub></span>).</div>
+          </div>
+          <div class="leaf l-blue">
+            <div><strong>بدلالة التراكيز المولارية (<span class="en">K<sub>c</sub></span>):</strong></div><div class="math-box"><span>K<sub>c</sub> =</span><span class="frac"><span class="num">[<span class="ar-in">النواتج</span>]<sup>n</sup></span><span class="den">[<span class="ar-in">المتفاعلات</span>]<sup>m</sup></span></span></div><div class="sym-row"><span class="sym"><code>K<sub>c</sub></code> ثابت التراكيز</span><span class="sym"><code>n, m</code> عدد المولات بالمعادلة</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>الوحدة:</b> تراكيز مولارية (<span class="en">mol/L</span>) عند حالة الاتزان فقط.</div>
+          </div>
+          <div class="leaf l-purple">
+            <div><strong>بدلالة الضغوط الجزيئية (<span class="en">K<sub>p</sub></span>):</strong></div><div class="math-box"><span>K<sub>p</sub> =</span><span class="frac"><span class="num">(P <span class="ar-in">النواتج</span>)<sup>n</sup></span><span class="den">(P <span class="ar-in">المتفاعلات</span>)<sup>m</sup></span></span></div><div class="sym-row"><span class="sym"><code>K<sub>p</sub></code> ثابت الضغوط</span><span class="sym"><code>P</code> الضغط الجزيئي (atm)</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>الوحدة:</b> ضغوط جزيئية بوحدة الجو (<span class="en">atm</span>) عند الاتزان.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);">
+          2. تحويل الوحدات
+          <small class="en">Units Conversion</small>
+        </div>
+        <div class="mm-connector" style="background:var(--blue);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-blue">
+            <div><strong>من مولات (<span class="en">mol</span>) إلى مولارية (<span class="en">M</span>):</strong></div><div class="math-box gold"><span>M =</span><span class="frac"><span class="num">n</span><span class="den">V<sub>(L)</sub></span></span></div><div class="sym-row"><span class="sym"><code>M</code> التركيز المولاري</span><span class="sym"><code>n</code> عدد المولات (mol)</span><span class="sym"><code>V</code> الحجم باللتر</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>تنبيه:</b> إذا كان الحجم <span class="en">1 L</span> نكتب صراحةً <span class="en">M = n</span> بالحل.</div>
+          </div>
+          <div class="leaf l-blue">
+            <div><strong>من <span class="en">Torr</span> إلى <span class="en">atm</span>:</strong></div><div class="math-box gold"><span>P<sub>(atm)</sub> =</span><span class="frac"><span class="num">P<sub>(Torr)</sub></span><span class="den">760</span></span></div><div class="sym-row"><span class="sym"><code>atm</code> وحدة الجو</span><span class="sym"><code>Torr</code> وحدة التور</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>تنبيه:</b> لا يُعوّض الـ <span class="en">Torr</span> مباشرةً في قانون <span class="en">K<sub>p</sub></span> أبداً.</div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>من غرامات (<span class="en">g</span>):</strong></div><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><div class="math-box" style="padding:3px 8px;"><span>n =</span><span class="frac"><span class="num">m</span><span class="den">M</span></span></div><span>ثم لـ <span class="en">K<sub>c</sub></span>:</span><span class="eq soft">M = n/V</span><span>أو لـ <span class="en">K<sub>p</sub></span>:</span><span class="eq soft">PV = nRT</span></div>
+            <div class="sym-row"><span class="sym"><code>n</code> المولات</span><span class="sym"><code>m</code> الكتلة (g)</span><span class="sym"><code>M</code> الكتلة المولية (g/mol)</span><span class="sym"><code>P</code> الضغط</span><span class="sym"><code>V</code> الحجم (L)</span><span class="sym"><code>R</code> 0.082</span><span class="sym"><code>T</code> الحرارة بالكلفن (°C+273)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--red-bg);color:var(--red);border-color:var(--red-bd);">
+          3. ما يدخل بالقانون
+          <small>الصلب والسائل = 1</small>
+        </div>
+        <div class="mm-connector" style="background:var(--red);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-red">
+            <table class="cmp">
+              <tr><th>الثابت</th><th>المواد التي تدخل <svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#10B981"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></th><th>المواد التي تُحذف (= 1) <svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#EF4444"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg></th></tr>
+              <tr><td class="en">K<sub>c</sub></td><td>الغازات (<span class="en">g</span>) + المحاليل (<span class="en">aq</span>)</td><td>الصلب (<span class="en">s</span>) + السائل (<span class="en">l</span>)</td></tr>
+              <tr><td class="en">K<sub>p</sub></td><td>الغازات (<span class="en">g</span>) <strong>فقط</strong></td><td>الصلب (<span class="en">s</span>) + السائل (<span class="en">l</span>) + المحاليل (<span class="en">aq</span>)</td></tr>
+            </table>
+          </div>
+          <div class="leaf l-green">
+            <div><strong>مسائل التطبيق المباشر:</strong> إذا أُعطيت التراكيز أو الضغوط <strong>«في حالة الاتزان»</strong> نطبّق القانون فوراً بدون فرضية.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>مثال حذف الصلب:</b> في <span class="en">CaCO<sub>3(s)</sub> ⇌ CaO<sub>(s)</sub> + CO<sub>2(g)</sub></span> يكون <span class="eq soft">K<sub>c</sub> = [CO<sub>2</sub>]</span> فقط!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 1 من 8 • أساسيات ثابت الاتزان وتحويل الوحدات</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(1)">التالي: مسائل الفرضية ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 2: ICE TABLE & FINDING X ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6);">02</div>
+      <div>
+        <div class="bh-title">مسائل الفرضية (الجدول الثلاثي) + مفاتيح استخراج <span class="en">x</span> السبعة</div>
+        <div class="bh-sub">الطريقة المنهجية لحل مسائل الاتزان بالجدول الثلاثي مع مثال رقمي كامل خطوة بخطوة</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd);">الجدول الثلاثي + 7 مفاتيح</span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#1E3A8A,#1D4ED8);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg></div>
+        <h2>مسائل الفرضية</h2>
+        <span class="sub-en en">ICE Table Strategy</span>
+        <div class="hub-stat">3 خطوات ثابتة:<br/>1. اكتب المعادلة والجدول<br/>2. استخرج x من المفتاح<br/>3. عوضها بسطر الاتزان</div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 72, 0 72"   fill="none" stroke="#1D4ED8" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 202, 0 202" fill="none" stroke="#BE123C" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 332, 0 332" fill="none" stroke="#047857" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);">
+          1. كشف السؤال والجدول
+          <small class="en">A + 2B ⇌ 3C</small>
+        </div>
+        <div class="mm-connector" style="background:var(--blue);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-blue">
+            <div><strong>كلمات تكشف أن السؤال «فرضية»:</strong><br/>«وصل / بلغ حالة الاتزان» • «حتى تم الاتزان» • «وُضع / سُخّن / أُدخل» • أو وجود <strong>نسبة مئوية (%)</strong>.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>إذا كان الابتدائي مجهولاً:</b> نفرضه حرفاً مثل <span class="en">y</span>، والنواتج الابتدائية = <span class="en">0</span>.</div>
+          </div>
+          <div class="leaf l-teal">
+            <table class="cmp">
+              <tr><th>الحالة</th><th class="en">A</th><th class="en">2B</th><th class="en">3C</th></tr>
+              <tr><td>1. الابتدائية</td><td>الرقم / <span class="en">y</span></td><td>الرقم / <span class="en">y</span></td><td>0</td></tr>
+              <tr><td>2. التغيّر</td><td style="color:var(--red);">-x</td><td style="color:var(--red);">-2x</td><td style="color:var(--green);">+3x</td></tr>
+              <tr><td>3. الاتزان</td><td>الابتدائي - x</td><td>الابتدائي - 2x</td><td>3x</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--red-bg);color:var(--red);border-color:var(--red-bd);">
+          2. مفاتيح الكلمات
+          <small>التغيّر مقابل الاتزان</small>
+        </div>
+        <div class="mm-connector" style="background:var(--red);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-red">
+            <div><strong>كلمات سطر التغيّر (بدون سالب):</strong><br/>«ما تفاعل / استهلك / تفكك / تحلل / زاد بمقدار»</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>القانون:</b> <span class="eq gold">الرقم = x × عدد المولات</span></div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>كلمة «ما تكوّن / ما نتج»:</strong><br/>نأخذها من سطر الاتزان للنواتج: <span class="eq gold">الرقم = x × مولات الناتج</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>مثال:</b> تكوّن <span class="en">0.6 M</span> من <span class="en">3C</span> ← <span class="en">3x = 0.6 ⇒ x = 0.2</span>.</div>
+          </div>
+          <div class="leaf l-purple">
+            <div><strong>كلمة «ما تبقّى / وُجد عند الاتزان»:</strong><br/>من سطر الاتزان للمتفاعلات: <span class="eq gold">الابتدائي - nx = الرقم</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>الفرق:</b> «استهلك» = <span class="en">nx</span> | «تبقّى» = <span class="en">الابتدائي - nx</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd);">
+          3. مفاتيح القوانين الـ 4
+          <small class="en">P<sub>T</sub> • n<sub>T</sub> • % • K<sub>eq</sub></small>
+        </div>
+        <div class="mm-connector" style="background:var(--green);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-green">
+            <div><strong>الضغط أو المولات الكلية:</strong><br/><span class="eq">P<sub>T</sub> = P<sub>1</sub> + P<sub>2</sub> + ...</span> | <span class="eq">n<sub>T</sub> = n<sub>1</sub> + n<sub>2</sub> + ...</span></div>
+            <div class="sym-row"><span class="sym"><code>P<sub>T</sub></code> الضغط الكلي</span><span class="sym"><code>n<sub>T</sub></code> المولات الكلية</span></div><div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>نجمع كل قيم <strong>سطر الاتزان</strong> لاستخراج <span class="en">x</span>.</div>
+          </div>
+          <div class="leaf l-green">
+            <div><strong>النسبة المئوية للتفكك (%):</strong></div><div class="math-box gold"><span>x =</span><span class="ar-in">الابتدائي</span><span>×</span><span class="frac"><span class="num"><span class="ar-in">النسبة</span></span><span class="den">100</span></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>نستخرج <span class="en">x</span> ثم نعوّضها بسطر الاتزان مباشرةً.</div>
+          </div>
+          <div class="leaf l-teal">
+            <div><strong>من <span class="en">K<sub>c</sub></span> أو <span class="en">K<sub>p</sub></span> المعلوم:</strong><br/>إذا كان الثابت معلوماً وبالمعادلة مجهول واحد (<span class="en">x</span>) نعوض مباشرة ونجذر الطرفين.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 2 من 8 • مسائل الفرضية ومفاتيح استخراج x</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(0)">→ اللوحة 1</button><button class="nav-btn" onclick="goBoard(2)">التالي: علاقة Kc و Kp ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 3: Kc <-> Kp & IMPORTANCE ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#6D28D9,#8B5CF6);">03</div>
+      <div>
+        <div class="bh-title">العلاقة بين <span class="en">K<sub>c</sub></span> و <span class="en">K<sub>p</sub></span> + أهمية ثابت الاتزان</div>
+        <div class="bh-sub">قانونا التحويل، قاعدة الإشارة السريعة، وتحديد اتجاه التفاعل من قيمة الثابت مع مثال رقمي</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd);">الربط بين K<sub>c</sub> و K<sub>p</sub></span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#4C1D95,#6D28D9);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></div>
+        <h2>العلاقة K<sub>c</sub> &amp; K<sub>p</sub></h2>
+        <span class="sub-en en">Δn<sub>g</sub> = Σn(P) - Σn(R)</span>
+        <div class="hub-stat">الغازات (g) فقط<br/>R = 0.082<br/>T(K) = T(°C) + 273</div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 72, 0 72"   fill="none" stroke="#6D28D9" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 202, 0 202" fill="none" stroke="#B45309" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 332, 0 332" fill="none" stroke="#047857" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd);">
+          1. القوانين الـ 3
+          <small>مباشر أو بعد الفرضية</small>
+        </div>
+        <div class="mm-connector" style="background:var(--purple);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-purple">
+            <div><strong>عندما يكون <span class="en">K<sub>p</sub></span> مجهولاً:</strong><br/><span class="eq gold">K<sub>p</sub> = K<sub>c</sub> (R · T)<sup>Δn<sub>g</sub></sup></span></div>
+            <div class="sym-row"><span class="sym"><code>R</code> ثابت الغازات (0.082)</span><span class="sym"><code>T</code> الحرارة بالكلفن (K)</span></div><div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>الأسّ موجب (<span class="en">+Δn<sub>g</sub></span>) عند حساب <span class="en">K<sub>p</sub></span>.</div>
+          </div>
+          <div class="leaf l-purple">
+            <div><strong>عندما يكون <span class="en">K<sub>c</sub></span> مجهولاً:</strong><br/><span class="eq gold">K<sub>c</sub> = K<sub>p</sub> (R · T)<sup>-Δn<sub>g</sub></sup></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>الأسّ سالب (<span class="en">-Δn<sub>g</sub></span>) عند حساب <span class="en">K<sub>c</sub></span>.</div>
+          </div>
+          <div class="leaf l-blue">
+            <div><strong>حساب <span class="en">Δn<sub>g</sub></span> (للغازات <span class="en">g</span> فقط):</strong></div><div class="math-box"><span>Δn<sub>g</sub> = Σn(<span class="ar-in">نواتج</span>) − Σn(<span class="ar-in">متفاعلات</span>)</span></div>
+            <div class="sym-row"><span class="sym"><code>Δn<sub>g</sub></code> فرق مولات الغازات</span><span class="sym"><code>Σ</code> مجموع</span></div><div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>تُهمل مولات الصلب (<span class="en">s</span>) والسائل (<span class="en">l</span>) كلياً.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd);">
+          2. الإشارة والحساب
+          <small>مقارنة + ضرب وقسمة</small>
+        </div>
+        <div class="mm-connector" style="background:var(--amber);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-amber">
+            <div><strong>مقارنة <span class="en">K<sub>c</sub></span> و <span class="en">K<sub>p</sub></span>:</strong><br/>• <span class="en">Δn<sub>g</sub> = 0</span> ← <span class="eq gold">K<sub>c</sub> = K<sub>p</sub></span> | • <span class="en">Δn<sub>g</sub> = +</span> ← <span class="eq gold">K<sub>p</sub> &gt; K<sub>c</sub></span> | • <span class="en">Δn<sub>g</sub> = -</span> ← <span class="eq gold">K<sub>c</sub> &gt; K<sub>p</sub></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>سؤال وزاري شائع:</b> متى يتساوى <span class="en">K<sub>c</sub></span> و <span class="en">K<sub>p</sub></span>؟ عندما <span class="en">Δn<sub>g</sub> = 0</span>.</div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>قاعدة الأس النهائي بعد التعويض:</strong><br/>• أسّ موجب (+) ← <strong>ضرب</strong> في <span class="en">(RT)<sup>n</sup></span> | • أسّ سالب (-) ← <strong>قسمة</strong> على <span class="en">(RT)<sup>n</sup></span>.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>دمج مع الفرضية:</b> إذا أعطى تراكيز وطلب <span class="en">K<sub>p</sub></span> ← نحسب <span class="en">K<sub>c</sub></span> أولاً ثم نحوّلها.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd);">
+          3. أهمية ثابت الاتزان
+          <small>اتجاه التفاعل</small>
+        </div>
+        <div class="mm-connector" style="background:var(--green);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-green">
+            <div><strong><span class="en">K<sub>eq</sub></span> كبيرة جداً (مثل <span class="en">10<sup>5</sup></span>):</strong><br/>التفاعل <strong>أمامي</strong> (النواتج أكبر بكثير).</div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong><span class="en">K<sub>eq</sub></span> صغيرة جداً (مثل <span class="en">10<sup>-5</sup></span>):</strong><br/>التفاعل <strong>خلفي</strong> (المتفاعلات أكبر بكثير).</div>
+          </div>
+          <div class="leaf l-blue">
+            <div><strong><span class="en">K<sub>eq</sub></span> قريبة من الواحد (~1):</strong><br/>تراكيز المتفاعلات والنواتج <strong>متقاربة</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 3 من 8 • العلاقة بين Kc و Kp وأهمية ثابت الاتزان</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(1)">→ اللوحة 2</button><button class="nav-btn" onclick="goBoard(3)">التالي: قلب المعادلة + Q ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 4: EQUATION OPS & REACTION QUOTIENT Q ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#B45309,#D97706);">04</div>
+      <div>
+        <div class="bh-title">قواعد تحويل المعادلات (هيس للاتزان) + حاصل التفاعل (<span class="en">Q</span>)</div>
+        <div class="bh-sub">العمليات الست على ثابت الاتزان + مقارنة حاصل التفاعل Q مع K<sub>c</sub> مع أمثلة محلولة</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd);">تحويل المعادلات + Q</span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#78350F,#B45309);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 7a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 7a3 3 0 0 0 5 0L19 7z"/><path d="M8 21h8"/></svg></div>
+        <h2>تغيير المعادلة + Q</h2>
+        <span class="sub-en en">Hess Rules &amp; Quotient Q</span>
+        <div class="hub-stat">القاعدة الذهبية:<br/>جمع المعادلات = ضرب K<br/>Q &lt; K<sub>c</sub> ← أمامي<br/>Q &gt; K<sub>c</sub> ← خلفي</div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 110, 0 110" fill="none" stroke="#B45309" stroke-width="3.5"/>
+        <path d="M 36 200 C 16 200, 18 300, 0 300" fill="none" stroke="#1D4ED8" stroke-width="3.5"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row" style="flex:1.25;">
+        <div class="mm-branch-node" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd);">
+          1. قواعد تحويل المعادلة
+          <small>العمليات الـ 6 على K</small>
+        </div>
+        <div class="mm-connector" style="background:var(--amber);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-amber">
+            <div><strong>1) قلب المعادلة:</strong></div><div class="math-box gold"><span>K<sub>2</sub> =</span><span class="frac"><span class="num">1</span><span class="den">K<sub>1</sub></span></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>لو <span class="en">K<sub>1</sub> = 4</span> تصبح <span class="en">1/4 = 0.25</span>.</div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>2) ضرب المعادلة برقم <span class="en">n</span>:</strong><br/><span class="eq gold">K<sub>2</sub> = (K<sub>1</sub>)<sup>n</sup></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>نرفع لأُسّ <span class="en">n</span> (لا نضرب الثابت في <span class="en">n</span>).</div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>3) قسمة المعادلة على 2:</strong><br/><span class="eq gold">K<sub>2</sub> = √K<sub>1</sub></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>ولو قُسمت على 3 نأخذ الجذر التكعيبي <span class="en">∛K<sub>1</sub></span>.</div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>4) قلب + ضرب برقم <span class="en">n</span>:</strong></div><div class="math-box"><span>K<sub>2</sub> =</span><span class="frac"><span class="num">1</span><span class="den">(K<sub>1</sub>)<sup>n</sup></span></span></div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>5) قلب + قسمة على 2:</strong></div><div class="math-box"><span>K<sub>2</sub> =</span><span class="frac"><span class="num">1</span><span class="den">√K<sub>1</sub></span></span></div>
+          </div>
+          <div class="leaf l-green">
+            <div><strong>6) جمع معادلتين (هيس):</strong><br/><span class="eq gold">K<sub>هدف</sub> = K<sub>1</sub> × K<sub>2</sub></span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>الفرق:</b> بالإنثالبي نجمع <span class="en">ΔH</span>، بالاتزان <strong>نضرب</strong> <span class="en">K</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row" style="flex:0.95;">
+        <div class="mm-branch-node" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);">
+          2. حاصل التفاعل (Q)
+          <small>تحديد اتجاه الفرضية</small>
+        </div>
+        <div class="mm-connector" style="background:var(--blue);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-blue">
+            <div><strong>متى نستخدم <span class="en">Q</span>؟</strong><br/>عند إعطاء تراكيز <strong>ابتدائية لكل المواد (حتى النواتج)</strong> لمعرفة جهة السالب والموجب بالفرضية.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>يُحسب بنفس قانون <span class="en">K<sub>c</sub></span> لكن بالتراكيز الابتدائية.</div>
+          </div>
+          <div class="leaf l-green">
+            <div><strong>إذا كان <span class="eq gold">Q &lt; K<sub>c</sub></span>:</strong><br/>التفاعل <strong>أمامي (→)</strong>: نضع (-) للمتفاعلات و (+) للنواتج.</div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>إذا كان <span class="eq gold">Q &gt; K<sub>c</sub></span>:</strong><br/>التفاعل <strong>خلفي (←)</strong>: نضع (+) للمتفاعلات و (-) للنواتج.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>إذا كان <span class="en">Q = K<sub>c</sub></span> فالتفاعل في حالة اتزان أصلاً.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 4 من 8 • قواعد تحويل المعادلات وحاصل التفاعل Q</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(2)">→ اللوحة 3</button><button class="nav-btn" onclick="goBoard(4)">التالي: طاقة كبس ΔG ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 5: GIBBS FREE ENERGY ΔG°r ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#BE123C,#EA580C);">05</div>
+      <div>
+        <div class="bh-title">العلاقة بين ثابت الاتزان وطاقة كبس الحرة (<span class="en">ΔG°<sub>r</sub> = -RT ln K<sub>eq</sub></span>)</div>
+        <div class="bh-sub">الربط بين الفصل الأول والثاني، توحيد الوحدات (kJ إلى J)، والقاعدة الصحيحة للـ ln مع مثال محلول</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd);">ربط الفصل الأول بالثاني</span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#881337,#BE123C);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h2>طاقة كبس ΔG°<sub>r</sub></h2>
+        <span class="sub-en en">ΔG°<sub>r</sub> = -RT ln K<sub>eq</sub></span>
+        <div class="hub-stat">ثوابت إلزامية:<br/>R = 8.314 J/K·mol<br/>ΔG°<sub>r</sub> بوحدة الجول (J)</div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 72, 0 72"   fill="none" stroke="#BE123C" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 202, 0 202" fill="none" stroke="#1D4ED8" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 332, 0 332" fill="none" stroke="#047857" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--red-bg);color:var(--red);border-color:var(--red-bd);">
+          1. القانون والوحدات
+          <small>أهم فخين بالامتحان</small>
+        </div>
+        <div class="mm-connector" style="background:var(--red);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-red">
+            <div><strong>القانون الأساسي:</strong><br/><span class="eq gold">ΔG°<sub>r</sub> = -R · T · ln K<sub>eq</sub></span></div>
+            <div class="sym-row"><span class="sym"><code>ΔG°<sub>r</sub></code> طاقة كبس الحرة</span><span class="sym"><code>R</code> 8.314 J/K·mol</span><span class="sym"><code>T</code> كلفن</span><span class="sym"><code>ln</code> اللوغاريتم الطبيعي</span></div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>قيمة <span class="en">R</span> للطاقة:</strong><br/><span class="eq gold">R = 8.314 J / K·mol</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>ليست <span class="en">0.082</span> لأن <span class="en">ΔG°<sub>r</sub></span> طاقة بالجول.</div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>تحويل <span class="en">ΔG°<sub>r</sub></span>:</strong><br/>من <span class="en">kJ/mol</span> إلى <span class="en">J/mol</span> نضرب في <span class="eq gold">× 1000</span>.</div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>وللعكس (عندما تكون <span class="en">ΔG°<sub>r</sub></span> مطلوبة بـ <span class="en">kJ</span>) نقسم على <span class="en">1000</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);">
+          2. الربط مع الفصل 1
+          <small>إذا كانت ΔG°<sub>r</sub> مجهولة</small>
+        </div>
+        <div class="mm-connector" style="background:var(--blue);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-blue">
+            <div><strong>من قيم <span class="en">ΔG°<sub>f</sub></span> (قانون المجموع):</strong></div><div class="math-box"><span>ΔG°<sub>r</sub> = Σ n·ΔG°<sub>f</sub>(<span class="ar-in">نواتج</span>) − Σ n·ΔG°<sub>f</sub>(<span class="ar-in">متفاعلات</span>)</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>يخرج الناتج بـ <span class="en">kJ/mol</span> ← نضربه في <span class="en">1000</span> ثم نعوّضه بقانون <span class="en">ln K<sub>eq</sub></span>.</div>
+          </div>
+          <div class="leaf l-blue">
+            <div><strong>من <span class="en">ΔH°<sub>r</sub></span> و <span class="en">ΔS°<sub>r</sub></span> (علاقة كبس):</strong><br/><span class="eq">ΔG°<sub>r</sub> = ΔH°<sub>r</sub> - T · ΔS°<sub>r</sub></span></div>
+            <div class="sym-row"><span class="sym"><code>ΔH°<sub>r</sub></code> الإنثالبي</span><span class="sym"><code>ΔS°<sub>r</sub></code> الإنتروبي</span><span class="sym"><code>T</code> كلفن</span></div><div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>نوحد وحدات <span class="en">ΔH</span> و <span class="en">ΔS</span> قبل الطرح!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd);">
+          3. قواعد الـ <span class="en">ln</span>
+          <small>الحساب الرياضي الدقيق</small>
+        </div>
+        <div class="mm-connector" style="background:var(--green);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-green">
+            <div><strong>التحويل بين <span class="en">ln</span> و <span class="en">log</span>:</strong><br/><span class="eq gold">ln(x) = 2.303 × log(x)</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg>قيمة ثابتة: <span class="en">ln(10) = 2.303</span>.</div>
+          </div>
+          <div class="leaf l-teal">
+            <div><strong>قاعدة الأسس الصحيحة داخل <span class="en">ln</span>:</strong><br/><span class="eq">ln(a × 10<sup>b</sup>) = ln(a) + b × 2.303</span></div>
+            <div class="tip"><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#0EA5E9"/><path d="M8 7v4M8 4.8v.4" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg><b>مثال:</b> <span class="en">ln(2 × 10<sup>-3</sup>) = ln(2) + (-3 × 2.303) = 0.693 - 6.909 = -6.216</span>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 5 من 8 • علاقة ثابت الاتزان بطاقة كبس الحرة ΔG°r</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(3)">→ اللوحة 4</button><button class="nav-btn" onclick="goBoard(5)">التالي: قاعدة لوشاتليه ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 6: LE CHATELIER'S PRINCIPLE ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#047857,#10B981);">06</div>
+      <div>
+        <div class="bh-title">قاعدة لوشاتليه (<span class="en">Le Chatelier's Principle</span>) — العوامل الـ 4 المؤثرة على الاتزان</div>
+        <div class="bh-sub">قاعدة الحسم: درجة الحرارة هي العامل الوحيد الذي يغيّر قيمة K<sub>eq</sub> — مع مثال تطبيقي كامل</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd);">أهم موضوع بالامتحان</span>
+  </div>
+
+  <div class="mm-horiz">
+    <div class="mm-root-col">
+      <div class="mm-hub" style="background:linear-gradient(145deg,#064E3B,#047857);">
+        <div class="hub-ico-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"/></svg></div>
+        <h2>قاعدة لوشاتليه</h2>
+        <span class="sub-en en">4 Equilibrium Factors</span>
+        <div class="hub-stat">القاعدة الذهبية:<br/>فقط «الحرارة» تغيّر K<sub>eq</sub><br/>الباقي كله لا يغيّر K<sub>eq</sub></div>
+      </div>
+    </div>
+    <div class="mm-svg-col">
+      <svg viewBox="0 0 36 400" preserveAspectRatio="none">
+        <path d="M 36 200 C 16 200, 18 52, 0 52"   fill="none" stroke="#1D4ED8" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 152, 0 152" fill="none" stroke="#6D28D9" stroke-width="3.2"/>
+        <path d="M 36 200 C 16 200, 18 265, 0 265" fill="none" stroke="#BE123C" stroke-width="3.6"/>
+        <path d="M 36 200 C 16 200, 18 355, 0 355" fill="none" stroke="#047857" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="mm-branches-col">
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);">
+          1. التركيز
+          <small><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#EF4444"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg> K<sub>eq</sub> لا يتغيّر</small>
+        </div>
+        <div class="mm-connector" style="background:var(--blue);"></div>
+        <div class="mm-leaves cols-2">
+          <div class="leaf l-blue"><div><strong>الإضافة ← نحو الجهة المخالفة:</strong> إضافة للمتفاعلات ← <strong>أمامي</strong> | للنواتج ← <strong>خلفي</strong>.</div></div>
+          <div class="leaf l-blue"><div><strong>السحب ← نحو نفس الجهة:</strong> سحب من النواتج ← <strong>أمامي</strong> | من المتفاعلات ← <strong>خلفي</strong> (الصلب لا يؤثر).</div></div>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-branch-node" style="background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd);">
+          2. الضغط والحجم
+          <small><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#EF4444"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg> للغازات فقط • K<sub>eq</sub> ثابت</small>
+        </div>
+        <div class="mm-connector" style="background:var(--purple);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-purple"><div><strong>زيادة الضغط (= نقصان الحجم):</strong><br/>يتجه نحو <strong>المولات الغازية الأقل</strong>.</div></div>
+          <div class="leaf l-purple"><div><strong>نقصان الضغط (= زيادة الحجم):</strong><br/>يتجه نحو <strong>المولات الغازية الأكبر</strong>.</div></div>
+          <div class="leaf l-amber"><div><strong>عندما <span class="en">Δn<sub>g</sub> = 0</span>:</strong><br/>الضغط والحجم <strong>لا يؤثران</strong> إطلاقاً.</div></div>
+        </div>
+      </div>
+
+      <div class="mm-row" style="flex:1.35;">
+        <div class="mm-branch-node" style="background:var(--red-bg);color:var(--red);border-color:var(--red-bd);">
+          3. درجة الحرارة
+          <small><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#10B981"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> الوحيدة تغيّر K<sub>eq</sub></small>
+        </div>
+        <div class="mm-connector" style="background:var(--red);"></div>
+        <div class="mm-leaves cols-3">
+          <div class="leaf l-red">
+            <div><strong>تحديد نوع التفاعل:</strong><br/>• <strong>ماص:</strong> <span class="en">ΔH (+)</span> أو «طاقة» بالمتفاعلات.<br/>• <strong>باعث:</strong> <span class="en">ΔH (-)</span> أو «طاقة» بالنواتج.</div>
+          </div>
+          <div class="leaf l-red">
+            <div><strong>التسخين والتبريد:</strong><br/>• تسخين ← باتجاه <strong>الماص</strong> | تبريد ← باتجاه <strong>الباعث</strong>.<br/>• أمامي ← <strong>K<sub>eq</sub> يزداد</strong> | خلفي ← <strong>K<sub>eq</sub> يقل</strong>.</div>
+          </div>
+          <div class="leaf l-amber">
+            <div><strong>النوع العكسي (ماص أم باعث؟):</strong><br/>• تسخين + زادت K ← <strong>ماص</strong> (قلّت ← باعث).<br/>• تبريد + زادت K ← <strong>باعث</strong> (قلّت ← ماص).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-row" style="flex:0.7;">
+        <div class="mm-branch-node" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd);">
+          4. العامل المساعد
+          <small><svg class="i-sm" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#EF4444"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/></svg> لا يؤثر على الاتزان</small>
+        </div>
+        <div class="mm-connector" style="background:var(--green);"></div>
+        <div class="mm-leaves">
+          <div class="leaf l-green"><div><strong>العامل المساعد (<span class="en">Catalyst</span>):</strong> لا يغيّر موضع الاتزان ولا قيمة <span class="en">K<sub>eq</sub></span> — يقلل طاقة التنشيط فيسرّع الوصول للاتزان فقط.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf"><span>اللوحة 6 من 8 • قاعدة لوشاتليه الكاملة — أطلس الفصل الثاني</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(4)">→ اللوحة 5</button><button class="nav-btn" onclick="goBoard(6)">التالي: أمثلة محلولة (1–3) ←</button></div></div>
+</section>
+
+
+<!-- ==================== BOARD 7: MODEL SOLVED EXAMPLES (1 - 3) ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#0F172A,#1D4ED8);">07</div>
+      <div>
+        <div class="bh-title">أمثلة نموذجية محلولة خطوة بخطوة (الجزء الأول: المواضيع 1 – 3)</div>
+        <div class="bh-sub">بنفس ترتيب الحل النموذجي الوزاري: المعادلة ← القانون ← التعويض ← الناتج النهائي</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd);">أمثلة 1 • 2 • 3</span>
+  </div>
+
+  <div class="ex-grid">
+    <!-- Example 1: Direct Kc -->
+    <div class="ex-card c-teal">
+      <div class="ex-head" style="color:var(--teal);"><span>مثال 1: حساب K<sub>c</sub> (تطبيق مباشر)</span><span style="font-size:10.5px;color:var(--muted);">الموضوع 1</span></div>
+      <div class="ex-q">للتفاعل الغازي: <span class="en">N<sub>2(g)</sub> + 3H<sub>2(g)</sub> ⇌ 2NH<sub>3(g)</sub></span><br/>إذا كانت تراكيز المواد <strong>عند حالة الاتزان</strong>: <span class="en">[NH<sub>3</sub>] = 0.4 M</span> ، <span class="en">[N<sub>2</sub>] = 0.2 M</span> ، <span class="en">[H<sub>2</sub>] = 0.5 M</span>. احسبي <span class="en">K<sub>c</sub></span>.</div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">1</span> بما أن التراكيز <strong>عند الاتزان</strong> نكتب قانون <span class="en">K<sub>c</sub></span> مباشرةً:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>c</sub> =</span><span class="frac"><span class="num">[NH<sub>3</sub>]<sup>2</sup></span><span class="den">[N<sub>2</sub>] · [H<sub>2</sub>]<sup>3</sup></span></span></div>
+        </div>
+        <div class="step-box"><span class="step-num">2</span> نعوّض التراكيز بالأُسس الموافقة لعدد المولات:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>c</sub> =</span><span class="frac"><span class="num">(0.4)<sup>2</sup></span><span class="den">(0.2) × (0.5)<sup>3</sup></span></span><span>=</span><span class="frac"><span class="num">0.16</span><span class="den">0.2 × 0.125</span></span></div>
+        </div>
+        <div class="step-box"><span class="step-num">3</span> نُكمل القسمة (ثابت الاتزان بدون وحدة):<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>c</sub> =</span><span class="frac"><span class="num">0.16</span><span class="den">0.025</span></span><span>= 6.4</span></div>
+        </div>
+      </div>
+      <div class="ex-ans"><span>الناتج النهائي:</span><span class="en">K<sub>c</sub> = 6.4</span></div>
+    </div>
+
+    <!-- Example 2: Full ICE Table -->
+    <div class="ex-card c-blue">
+      <div class="ex-head" style="color:var(--blue);"><span>مثال 2: مسألة فرضية كاملة (جدول ثلاثي)</span><span style="font-size:10.5px;color:var(--muted);">الموضوع 2</span></div>
+      <div class="ex-q">وُضع <span class="en">0.5 mol</span> من <span class="en">H<sub>2</sub></span> و <span class="en">0.5 mol</span> من <span class="en">I<sub>2</sub></span> في إناء حجمه <span class="en">1 L</span>، وعند الاتزان <strong>تبقّى</strong> <span class="en">0.2 M</span> من <span class="en">H<sub>2</sub></span>. احسبي <span class="en">K<sub>c</sub></span> للتفاعل: <span class="en">H<sub>2</sub> + I<sub>2</sub> ⇌ 2HI</span></div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">1</span> الحجم <span class="en">1 L ⇒ M = n</span>. نكتب الجدول الثلاثي:
+          <table class="cmp" style="margin-top:4px;">
+            <tr><th>الحالة</th><th class="en">H<sub>2</sub></th><th class="en">I<sub>2</sub></th><th class="en">2HI</th></tr>
+            <tr><td>الابتدائية</td><td>0.5</td><td>0.5</td><td>0</td></tr>
+            <tr><td>التغيّر</td><td style="color:var(--red);">-x</td><td style="color:var(--red);">-x</td><td style="color:var(--green);">+2x</td></tr>
+            <tr><td>الاتزان</td><td>0.5 - x</td><td>0.5 - x</td><td>2x</td></tr>
+          </table>
+        </div>
+        <div class="step-box"><span class="step-num">2</span> من مفتاح «<strong>تبقّى</strong>» (سطر الاتزان): <span class="en">0.5 - x = 0.2 ⇒ <strong>x = 0.3</strong></span><br/>نعوض <span class="en">x</span> بسطر الاتزان: <span class="en">[H<sub>2</sub>]=[I<sub>2</sub>]=0.2 M</span> ، <span class="en">[HI]=2(0.3)=0.6 M</span></div>
+        <div class="step-box"><span class="step-num">3</span> نطبّق قانون <span class="en">K<sub>c</sub></span>:<br/>
+          <div class="math-box light" style="margin-top:3px;"><span>K<sub>c</sub> =</span><span class="frac"><span class="num">[HI]<sup>2</sup></span><span class="den">[H<sub>2</sub>][I<sub>2</sub>]</span></span><span>=</span><span class="frac"><span class="num">(0.6)<sup>2</sup></span><span class="den">0.2 × 0.2</span></span><span>=</span><span class="frac"><span class="num">0.36</span><span class="den">0.04</span></span><span>= 9</span></div>
+        </div>
+      </div>
+      <div class="ex-ans"><span>الناتج النهائي:</span><span class="en">K<sub>c</sub> = 9</span></div>
+    </div>
+
+    <!-- Example 3: Kc -> Kp -->
+    <div class="ex-card c-purple">
+      <div class="ex-head" style="color:var(--purple);"><span>مثال 3: العلاقة بين K<sub>c</sub> و K<sub>p</sub></span><span style="font-size:10.5px;color:var(--muted);">الموضوع 3</span></div>
+      <div class="ex-q">للتفاعل الغازي: <span class="en">N<sub>2(g)</sub> + 3H<sub>2(g)</sub> ⇌ 2NH<sub>3(g)</sub></span><br/>إذا كانت <span class="en">K<sub>c</sub> = 4</span> عند درجة حرارة <span class="en">27°C</span>، احسبي قيمة <span class="en">K<sub>p</sub></span>.</div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">1</span> نحول الحرارة إلى الكلفن ونحسب <span class="en">Δn<sub>g</sub></span> للغازات:<br/>
+          <span class="en">T(K) = 27 + 273 = <strong>300 K</strong></span><br/>
+          <span class="en">Δn<sub>g</sub> = Σn(P) - Σn(R) = 2 - (1 + 3) = <strong>-2</strong></span>
+        </div>
+        <div class="step-box"><span class="step-num">2</span> نكتب القانون المناسب (<span class="en">K<sub>p</sub></span> مجهول) ونعوّض:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>p</sub> = K<sub>c</sub> (R · T)<sup>Δn<sub>g</sub></sup> = 4 × (0.082 × 300)<sup>-2</sup></span></div>
+        </div>
+        <div class="step-box"><span class="step-num">3</span> بما أن الأسّ سالب (-2) نحوله إلى <strong>قسمة</strong>:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>p</sub> =</span><span class="frac"><span class="num">4</span><span class="den">(24.6)<sup>2</sup></span></span><span>=</span><span class="frac"><span class="num">4</span><span class="den">605.16</span></span><span>= 0.0066</span></div>
+        </div>
+      </div>
+      <div class="ex-ans"><span>الناتج النهائي (ولأن Δn<sub>g</sub> سالب: K<sub>c</sub> &gt; K<sub>p</sub>):</span><span class="en">K<sub>p</sub> = 0.0066</span></div>
+    </div>
+  </div>
+  <div class="bf"><span>اللوحة 7 من 8 • أمثلة نموذجية محلولة (المواضيع 1 – 3)</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(5)">→ اللوحة 6</button><button class="nav-btn" onclick="goBoard(7)">التالي: أمثلة محلولة (4–6) ←</button></div></div>
+</section>
+
+<!-- ==================== BOARD 8: MODEL SOLVED EXAMPLES (4 - 6) ==================== -->
+<section class="board">
+  <div class="bh">
+    <div class="bh-r">
+      <div class="bh-badge" style="background:linear-gradient(135deg,#0F172A,#047857);">08</div>
+      <div>
+        <div class="bh-title">أمثلة نموذجية محلولة خطوة بخطوة (الجزء الثاني: المواضيع 4 – 6)</div>
+        <div class="bh-sub">تحويل المعادلة + حاصل التفاعل Q + علاقة طاقة كبس ΔG°<sub>r</sub> + سؤال لوشاتليه وزاري كامل</div>
+      </div>
+    </div>
+    <span class="bh-pill" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd);">أمثلة 4 • 5 • 6</span>
+  </div>
+
+  <div class="ex-grid">
+    <!-- Example 4: Equation transform + Q -->
+    <div class="ex-card c-amber">
+      <div class="ex-head" style="color:var(--amber);"><span>مثال 4: تحويل المعادلة + حاصل التفاعل Q</span><span style="font-size:10.5px;color:var(--muted);">الموضوع 4</span></div>
+      <div class="ex-q"><strong>(أ)</strong> للتفاعل <span class="en">2A ⇌ B</span> قيمة <span class="en">K<sub>1</sub> = 9</span>؛ جدي <span class="en">K<sub>2</sub></span> للتفاعل <span class="en">½B ⇌ A</span>.<br/><strong>(ب)</strong> في تفاعل <span class="en">K<sub>c</sub> = 4</span> كانت التراكيز الابتدائية تعطي <span class="en">Q = 12</span>؛ حددي اتجاه التفاعل.</div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">أ</span> نلاحظ أن المعادلة المطلوبة <strong>انقلبت وقُسمت على 2</strong>:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>K<sub>2</sub> =</span><span class="frac"><span class="num">1</span><span class="den">√K<sub>1</sub></span></span><span>=</span><span class="frac"><span class="num">1</span><span class="den">√9</span></span><span>=</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></div>
+        </div>
+        <div class="step-box"><span class="step-num">ب</span> نقارن قيمة حاصل التفاعل <span class="en">Q</span> مع ثابت الاتزان <span class="en">K<sub>c</sub></span>:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>Q (12) &gt; K<sub>c</sub> (4)</span></div>
+          بما أن <span class="en">Q &gt; K<sub>c</sub></span> إذن التفاعل يتجه <strong>خلفياً (نحو المتفاعلات)</strong>، فنضع <strong>(+)</strong> للمتفاعلات و <strong>(-)</strong> للنواتج في الفرضية.
+        </div>
+      </div>
+      <div class="ex-ans"><span>النتيجة:</span><span class="en">K<sub>2</sub> = 1/3 &nbsp;|&nbsp; Q &gt; K<sub>c</sub> (خلفي)</span></div>
+    </div>
+
+    <!-- Example 5: ΔG°r = -RT ln Keq -->
+    <div class="ex-card c-red">
+      <div class="ex-head" style="color:var(--red);"><span>مثال 5: علاقة طاقة كبس ΔG°<sub>r</sub></span><span style="font-size:10.5px;color:var(--muted);">الموضوع 5</span></div>
+      <div class="ex-q">إذا كانت <span class="en">ΔG°<sub>r</sub> = -11.4 kJ/mol</span> لتفاعل عند <span class="en">25°C</span>، احسبي ثابت الاتزان <span class="en">K<sub>eq</sub></span> (علماً أن <span class="en">ln 100 = 4.6</span>).</div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">1</span> نحوّل <span class="en">ΔG°<sub>r</sub></span> من <span class="en">kJ</span> إلى <span class="en">J</span> (×1000) و <span class="en">T</span> إلى كلفن:<br/>
+          <span class="en">ΔG°<sub>r</sub> = -11.4 × 1000 = <strong>-11400 J/mol</strong></span><br/>
+          <span class="en">T(K) = 25 + 273 = <strong>298 K</strong></span>
+        </div>
+        <div class="step-box"><span class="step-num">2</span> نكتب القانون ونعوّض <span class="en">R = 8.314</span>:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>ΔG°<sub>r</sub> = -R · T · ln K<sub>eq</sub></span></div><br/>
+          <span class="en">-11400 = -8.314 × 298 × ln K<sub>eq</sub></span>
+        </div>
+        <div class="step-box"><span class="step-num">3</span> نقسم لاستخراج <span class="en">ln K<sub>eq</sub></span>:<br/>
+          <div class="math-box light" style="margin-top:4px;"><span>ln K<sub>eq</sub> =</span><span class="frac"><span class="num">11400</span><span class="den">2477.57</span></span><span>= 4.6 ⇒ K<sub>eq</sub> = 100</span></div>
+        </div>
+      </div>
+      <div class="ex-ans"><span>الناتج النهائي:</span><span class="en">K<sub>eq</sub> = 100</span></div>
+    </div>
+
+    <!-- Example 6: Le Chatelier Ministerial Question -->
+    <div class="ex-card c-green">
+      <div class="ex-head" style="color:var(--green);"><span>مثال 6: سؤال لوشاتليه وزاري شامل</span><span style="font-size:10.5px;color:var(--muted);">الموضوع 6</span></div>
+      <div class="ex-q">للتفاعل الغازي المتزن: <span class="en">N<sub>2(g)</sub> + 3H<sub>2(g)</sub> ⇌ 2NH<sub>3(g)</sub> + 92 kJ</span><br/>ما تأثير العوامل الآتية على <strong>حالة الاتزان</strong> و<strong>ثابت الاتزان K<sub>eq</sub></strong>؟</div>
+      <div class="ex-steps">
+        <div class="step-box"><span class="step-num">تمهيد</span> الطاقة بالنواتج ← التفاعل <strong>باعث للحرارة</strong> (الأمامي باعث، الخلفي ماص). مولات الغازات: متفاعلات <strong>4</strong> ← نواتج <strong>2</strong>.</div>
+        <div class="step-box" style="padding:4px 6px;">
+          <table class="cmp">
+            <tr><th>العامل المؤثّر</th><th>حالة الاتزان</th><th>ثابت الاتزان K<sub>eq</sub></th></tr>
+            <tr><td>1) إضافة غاز N<sub>2</sub></td><td style="color:var(--green);">أمامي (نحو النواتج)</td><td>لا يتأثر</td></tr>
+            <tr><td>2) زيادة الضغط</td><td style="color:var(--green);">أمامي (المولات الأقل 2)</td><td>لا يتأثر</td></tr>
+            <tr><td>3) تبريد الإناء</td><td style="color:var(--green);">أمامي (باتجاه الباعث)</td><td style="color:var(--red);font-weight:900;">يزداد!</td></tr>
+            <tr><td>4) إضافة عامل مساعد</td><td>لا يؤثر</td><td>لا يتأثر</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ex-ans"><span>القاعدة الذهبية:</span><span>الحرارة فقط غيّرت K<sub>eq</sub>!</span></div>
+    </div>
+  </div>
+  <div class="bf"><span>اللوحة 8 من 8 • أمثلة نموذجية محلولة (المواضيع 4 – 6) — بالتوفيق التام بالامتحان!</span><div class="nav-arrows"><button class="nav-btn" onclick="goBoard(6)">→ اللوحة 7</button><button class="nav-btn" onclick="goBoard(0)">العودة للوحة 1</button></div></div>
+</section>
+
+</main>
+
+<script>
+  const boards = Array.from(document.querySelectorAll('.board'));
+  const tabs   = Array.from(document.querySelectorAll('.tb-tab'));
+  let cur = 0;
+  function goBoard(idx) {
+    if (idx < 0 || idx >= boards.length) return;
+    document.body.classList.remove('show-all');
+    document.getElementById('btnAll').textContent = 'عرض الكل';
+    cur = idx;
+    boards.forEach((b, i) => b.classList.toggle('active', i === cur));
+    tabs.forEach((t, i) => t.classList.toggle('active', i === cur));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => goBoard(Number(t.dataset.idx))));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  goBoard(cur + 1);
+    if (e.key === 'ArrowRight') goBoard(cur - 1);
+  });
+  document.getElementById('btnAll').addEventListener('click', () => {
+    const all = document.body.classList.toggle('show-all');
+    document.getElementById('btnAll').textContent = all ? 'شريحة بشريحة' : 'عرض الكل';
+  });
+  document.getElementById('btnDark').addEventListener('click', () => {
+    const d = document.body.classList.toggle('dark');
+    document.getElementById('btnDark').textContent = d ? 'الوضع النهاري' : 'الوضع الليلي';
+  });
+</script>
+</body>
+</html>
